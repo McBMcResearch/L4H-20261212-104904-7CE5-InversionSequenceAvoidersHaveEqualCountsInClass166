@@ -24,6 +24,30 @@
           "value": "原论文统计三项模式四元集合的威尔夫等价类时，留下了三个比较，本题便是其中之一。对所有长度证明计数相等，即可确定这两个避让族属于同一威尔夫等价类。"
         }
       },
+      "review": {
+        "boundary_cases": "At final index zero there is one sequence, consisting of a single zero. It avoids every three-entry pattern. At final index one there are two sequences and neither has three positions.",
+        "correspondence": {
+          "conclusion": "For each final index, the two families of sequences avoiding every forbidden pattern in their respective sets have the same cardinality.",
+          "correspondence": "The dependent finite function enumerates all sequences with the stated bounds. The increasing three-slot position map and two pairwise biconditionals express order isomorphism. The finite subtype cardinality counts the required avoiding sequences.",
+          "definitions": "Each position has a finite range from zero to its index. A pattern occurs when an increasing choice of three positions preserves both strict order and equality on every pair of pattern slots.",
+          "hypotheses": "The final index is any nonnegative integer. The sequence entries are integers in their stated position-wise ranges, and the two compared pattern sets are fixed.",
+          "reviewer": "site-review-FSVwPho5w6-2FIQ5ZZzHo9XpvPvufc62aPKJ5mFLgqs",
+          "scope": "The target expresses the second comparison in Conjecture One as stated in the prose on page two. The article labels Class One Hundred Sixty-Six as open in Table One, whose printed right-hand row number differs from the row containing the conjectured pattern set.",
+          "source_statement": "Section One of the original Integers article defines I-Wilf equivalence on page one and states the Class One Hundred Sixty-Six comparison in Conjecture One on page two."
+        },
+        "dependencies": "The mathematical input is the article’s definition of inversion sequences and order isomorphism. The Lean target imports Mathlib for finite types, strict monotonicity and cardinality.",
+        "domains": "The final indices are natural numbers. A sequence has one more entry than its final index. Pattern and occurrence maps each have three ordered slots.",
+        "evidence": {
+          "audit_sha256": "675ea542ad03c1891561a83120635ba3cf53b612aa439e9915cb8239f00f4d91",
+          "owner_pull_request": 1,
+          "proposal_sha256": "39a20f26d31409a2dfc9d113768c615ba406615eaf69bb47b6322b9cb2ec93ef"
+        },
+        "nonvacuity": "The all-zero sequence is available at every final index and avoids every pattern in either list because every listed pattern requires at least two different entries.",
+        "preparer": "site-publication-ed998498ceefe507ec95baeaa3121e42a12df922",
+        "reviewer": "site-review-FSVwPho5w6-2FIQ5ZZzHo9XpvPvufc62aPKJ5mFLgqs",
+        "source_sha256": "d79b279e20bee3160db70b5d2721f3bbbf105b2f49ea94ad8ad402ebf9043eff",
+        "target_digest": "829e13e47d44ec4ec2f720267eaf4d46cf7a19f47d947e27f4dd1a3d1693e26c"
+      },
       "source": {
         "authors": [
           "David Callan",
@@ -35,7 +59,7 @@
         "revision": "ed998498ceefe507ec95baeaa3121e42a12df922",
         "sha256": "d79b279e20bee3160db70b5d2721f3bbbf105b2f49ea94ad8ad402ebf9043eff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "829e13e47d44ec4ec2f720267eaf4d46cf7a19f47d947e27f4dd1a3d1693e26c"
     }
   }
