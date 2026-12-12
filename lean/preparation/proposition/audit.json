@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At final index zero the carrier has one position, whose finite value type permits only the value zero.",
+      "clause": "sequence-domain",
+      "conclusion": "The Lean carrier enumerates precisely all of the source inversion sequences before the avoidance predicate is imposed.",
+      "definitions": "An entry in the finite type of size one more than its index has exactly the allowed values from zero through that index, inclusive.",
+      "dependencies": "The carrier uses dependent functions and finite natural number ranges supplied by Mathlib.",
+      "hypotheses": "The source requires integer entries and an inclusive lower bound of zero. Each admissible integer therefore has a unique corresponding natural number.",
+      "nonvacuity": "At any nonnegative final index, assigning zero at every position satisfies each entry bound.",
+      "quantifiers": "For every natural final index, the dependent function assigns an entry to every index starting at zero and ending at that final index.",
+      "scope_and_credit": "This is the definition of inversion sequence in the abstract and the introduction of the Callan and Mansour article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At final index zero or one there are fewer than three positions, so a strictly increasing choice is impossible.",
+      "clause": "occurrence-positions",
+      "conclusion": "The chosen positions provide the three entries to which the pairwise comparisons in the next clause apply.",
+      "definitions": "A strictly increasing map from the three pattern slots to the sequence indices represents exactly a choice of three indices in increasing order.",
+      "dependencies": "The position condition uses the usual orders on finite index types and the Mathlib definition of strict monotonicity.",
+      "hypotheses": "The index codomain imposes both sequence endpoints. Strict monotonicity allows gaps between positions, as required by the term subsequence.",
+      "nonvacuity": "At each final index at least two the first three positions are an admissible position map. The comparison condition then determines occurrence.",
+      "quantifiers": "Occurrence quantifies existentially over three positions in one sequence. For each forbidden pattern, the avoidance predicate excludes a complete occurrence.",
+      "scope_and_credit": "The increasing positions unpack the definition of containment as an order-isomorphic subsequence on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal slots both strict comparisons are false and both equality comparisons are true. Equal values at distinct slots must also agree with the pattern’s ties.",
+      "clause": "order-isomorphism",
+      "conclusion": "The two biconditionals express order isomorphism of the selected triple and the given digit triple, including all repeated values.",
+      "definitions": "For each slot pair the source requires equivalence of strict comparisons and equivalence of equality comparisons. Lean conjoins exactly these two tests.",
+      "dependencies": "The tests use entry values from the finite carrier and ordinary strict order and equality on natural numbers.",
+      "hypotheses": "The three chosen positions already lie in order and within the sequence. Their entry values are compared using the ordinary natural number order.",
+      "nonvacuity": "Repeated digits occur on each side. For example, the first and last selected entries must be equal for an occurrence of the pattern zero one zero.",
+      "quantifiers": "The comparison clause checks every ordered pair from the three pattern slots, including pairs in either order.",
+      "scope_and_credit": "The two tests are the pairwise order-isomorphism definition in the original article’s introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the sequence has fewer than three entries, all bounded sequences in the carrier belong to the subtype on both sides.",
+      "clause": "avoidance-count",
+      "conclusion": "Cardinality of the subtype gives the source avoidance count, with each qualifying sequence represented once.",
+      "definitions": "A sequence belongs to the counted subtype exactly when none of the listed patterns has a witness satisfying the position and comparison tests.",
+      "dependencies": "The finite dependent carrier and its subtype determine the cardinality, using the sequence and occurrence clauses for membership.",
+      "hypotheses": "Both pattern lists have four entries. Membership in each list enumerates exactly the forbidden source set because its four patterns are distinct.",
+      "nonvacuity": "Every forbidden pattern uses at least two distinct values, so the all-zero sequence belongs to both avoiding families for every final index.",
+      "quantifiers": "For each final index the property is imposed on each sequence and on every pattern in the associated list.",
+      "scope_and_credit": "This is the intersection of the individual pattern-avoidance sets defined on page one of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero each family has cardinality one. Including this case leaves the content of the positive-index conjecture equivalent to the stated all-index equality.",
+      "clause": "class-166-equality",
+      "conclusion": "The frozen proposition states the affirmative direction of the question, namely equality of the two counts at all final indices.",
+      "definitions": "The four digit triples on each side match the corresponding four patterns printed in the Class One Hundred Sixty-Six item of Conjecture One.",
+      "dependencies": "Both sides use the same counting definition from the preceding clauses, with the two explicit argument lists fixed independently.",
+      "hypotheses": "Both families use the same final index and inversion-sequence domain. Each family excludes all the patterns in its own specified set.",
+      "nonvacuity": "Both subtypes contain the all-zero sequence at every index. The larger index cases involve genuinely distinct specified avoidance conditions.",
+      "quantifiers": "The equality ranges over every natural final index. This agrees with the abstract and includes the automatic case at index zero.",
+      "scope_and_credit": "David Callan and Toufik Mansour state this comparison on page two. The separate comparisons in Classes One Hundred Fifty-Two and Two Hundred Seven have different pattern sets.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "39a20f26d31409a2dfc9d113768c615ba406615eaf69bb47b6322b9cb2ec93ef",
+  "repository": "lean4human/L4H-20261212-104904-7CE5-InversionSequenceAvoidersHaveEqualCountsInClass166",
+  "reviewer_operation": "site-review-FSVwPho5w6-2FIQ5ZZzHo9XpvPvufc62aPKJ5mFLgqs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page two Class One Hundred Sixty-Six item fixes both pattern sets, and the definitions on page one interpret the printed equivalence as equality of avoidance counts at every final index. The five anchored clauses account for the sequence domain, increasing occurrence positions, strict comparisons and ties, exclusion of every listed pattern, and the full equality. The case of final index zero is automatic. The pattern sets are taken from the conjecture text on page two, with the Table One row-number discrepancy documented in the correspondence scope.",
+  "source_digest": "d79b279e20bee3160db70b5d2721f3bbbf105b2f49ea94ad8ad402ebf9043eff",
+  "target_id": "proposition"
+}

@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An inversion sequence $e=(e_0,\\ldots,e_n)$ has integer entries with $0\\le e_i\\le i$ for each index $i$ from $0$ to $n$.",
+      "id": "sequence-domain",
+      "lean_fragment": "sequence : (i : Fin (n + 1)) → Fin (i.val + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It contains a three-entry pattern $p=(p_1,p_2,p_3)$ if there are indices $0\\le i_1<i_2<i_3\\le n$",
+      "id": "occurrence-positions",
+      "lean_fragment": "¬ ∃ positions : Fin 3 → Fin (n + 1),\n        StrictMono positions",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that for all $a,b\\in\\{1,2,3\\}$, both $e_{i_a}<e_{i_b}\\iff p_a<p_b$ and $e_{i_a}=e_{i_b}\\iff p_a=p_b$ hold.",
+      "id": "order-isomorphism",
+      "lean_fragment": "∀ a b : Fin 3,\n            (((sequence (positions a)).val < (sequence (positions b)).val) ↔\n              pattern a < pattern b) ∧\n            (((sequence (positions a)).val = (sequence (positions b)).val) ↔\n              pattern a = pattern b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It avoids $p$ if there are no such indices. A pattern written as three digits denotes the corresponding triple of entries.",
+      "id": "avoidance-count",
+      "lean_fragment": "Nat.card { sequence : (i : Fin (n + 1)) → Fin (i.val + 1) //\n      ∀ pattern ∈ patterns, ¬ ∃ positions : Fin 3 → Fin (n + 1),\n        StrictMono positions ∧\n          ∀ a b : Fin 3,\n            (((sequence (positions a)).val < (sequence (positions b)).val) ↔\n              pattern a < pattern b) ∧\n            (((sequence (positions a)).val = (sequence (positions b)).val) ↔\n              pattern a = pattern b) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $n$, is the number of inversion sequences $e=(e_0,\\ldots,e_n)$ avoiding every pattern in $\\{010,100,110,201\\}$ equal to the number avoiding every pattern in $\\{010,101,120,201\\}$?",
+      "id": "class-166-equality",
+      "lean_fragment": "∀ n : ℕ,\n    countAvoiders n [![0, 1, 0], ![1, 0, 0], ![1, 1, 0], ![2, 0, 1]] =\n      countAvoiders n [![0, 1, 0], ![1, 0, 1], ![1, 2, 0], ![2, 0, 1]]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ed998498ceefe507ec95baeaa3121e42a12df922",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement counts two finite families of inversion sequences at every nonnegative final index. It defines a pattern occurrence by increasing positions that preserve both strict order and ties.",
+      "credit": "David Callan and Toufik Mansour proposed the Class One Hundred Sixty-Six comparison in their two thousand twenty-three Integers article and reported verification through final index thirteen.",
+      "motivation": "The article bounds the number of Wilf equivalence classes for sets of four three-entry inversion sequence patterns. The Class One Hundred Sixty-Six comparison is one of three cases the authors left open.",
+      "statement": "For every nonnegative integer $n$, is the number of inversion sequences $e=(e_0,\\ldots,e_n)$ avoiding every pattern in $\\{010,100,110,201\\}$ equal to the number avoiding every pattern in $\\{010,101,120,201\\}$?",
+      "title": "Callan and Mansour's Class 166 inversion sequence conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 命题在每个非负末下标下比较两个有限逆序序列避让族的计数。出现某模式的三个位置严格递增，并保留各项之间的严格大小关系与相等关系。",
+      "credit": "David Callan 与 Toufik Mansour 在二〇二三年发表于 Integers 的论文中提出第一百六十六类比较，并报告将其核验至末下标十三。",
+      "motivation": "原论文给出了逆序序列三项模式四元集合的威尔夫等价类总数的上下界。第一百六十六类是作者提出的三个未决比较之一。",
+      "statement": "对每个非负整数 $n$，在逆序序列 $e=(e_0,\\ldots,e_n)$ 中，避免 $\\{010,100,110,201\\}$ 中每个模式的序列数，是否等于避免 $\\{010,101,120,201\\}$ 中每个模式的序列数？",
+      "title": "Callan 与 Mansour 的逆序序列第一百六十六类猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-104904-7CE5-InversionSequenceAvoidersHaveEqualCountsInClass166",
+  "review_scope": {
+    "boundary_cases": "At final index zero there is one sequence, consisting of a single zero. It avoids every three-entry pattern. At final index one there are two sequences and neither has three positions.",
+    "correspondence": {
+      "conclusion": "For each final index, the two families of sequences avoiding every forbidden pattern in their respective sets have the same cardinality.",
+      "correspondence": "The dependent finite function enumerates all sequences with the stated bounds. The increasing three-slot position map and two pairwise biconditionals express order isomorphism. The finite subtype cardinality counts the required avoiding sequences.",
+      "definitions": "Each position has a finite range from zero to its index. A pattern occurs when an increasing choice of three positions preserves both strict order and equality on every pair of pattern slots.",
+      "hypotheses": "The final index is any nonnegative integer. The sequence entries are integers in their stated position-wise ranges, and the two compared pattern sets are fixed.",
+      "reviewer": "site-review-FSVwPho5w6-2FIQ5ZZzHo9XpvPvufc62aPKJ5mFLgqs",
+      "scope": "The target expresses the second comparison in Conjecture One as stated in the prose on page two. The article labels Class One Hundred Sixty-Six as open in Table One, whose printed right-hand row number differs from the row containing the conjectured pattern set.",
+      "source_statement": "Section One of the original Integers article defines I-Wilf equivalence on page one and states the Class One Hundred Sixty-Six comparison in Conjecture One on page two."
+    },
+    "dependencies": "The mathematical input is the article’s definition of inversion sequences and order isomorphism. The Lean target imports Mathlib for finite types, strict monotonicity and cardinality.",
+    "domains": "The final indices are natural numbers. A sequence has one more entry than its final index. Pattern and occurrence maps each have three ordered slots.",
+    "nonvacuity": "The all-zero sequence is available at every final index and avoids every pattern in either list because every listed pattern requires at least two different entries.",
+    "preparer": "site-publication-ed998498ceefe507ec95baeaa3121e42a12df922",
+    "reviewer": "site-review-FSVwPho5w6-2FIQ5ZZzHo9XpvPvufc62aPKJ5mFLgqs",
+    "source_sha256": "d79b279e20bee3160db70b5d2721f3bbbf105b2f49ea94ad8ad402ebf9043eff",
+    "target_digest": "829e13e47d44ec4ec2f720267eaf4d46cf7a19f47d947e27f4dd1a3d1693e26c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Callan",
+      "Toufik Mansour"
+    ],
+    "locator": "Section One, page two, the Class One Hundred Sixty-Six item of Conjecture One.",
+    "path": "README.md",
+    "prior_credit": "David Callan and Toufik Mansour proposed this comparison and checked it through final index thirteen. The Trureturing research dossier for Class One Hundred Fifty-Two reports a later solution by Asinowski and Polley, citing its literature screening.",
+    "revision": "ed998498ceefe507ec95baeaa3121e42a12df922",
+    "sha256": "d79b279e20bee3160db70b5d2721f3bbbf105b2f49ea94ad8ad402ebf9043eff"
+  },
+  "source_digest": "d79b279e20bee3160db70b5d2721f3bbbf105b2f49ea94ad8ad402ebf9043eff",
+  "sources": {
+    "README.md": {
+      "sha256": "d79b279e20bee3160db70b5d2721f3bbbf105b2f49ea94ad8ad402ebf9043eff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let countAvoiders (n : ℕ) (patterns : List (Fin 3 → ℕ)) : ℕ :=\n    Nat.card { sequence : (i : Fin (n + 1)) → Fin (i.val + 1) //\n      ∀ pattern ∈ patterns, ¬ ∃ positions : Fin 3 → Fin (n + 1),\n        StrictMono positions ∧\n          ∀ a b : Fin 3,\n            (((sequence (positions a)).val < (sequence (positions b)).val) ↔\n              pattern a < pattern b) ∧\n            (((sequence (positions a)).val = (sequence (positions b)).val) ↔\n              pattern a = pattern b) }\n  ∀ n : ℕ,\n    countAvoiders n [![0, 1, 0], ![1, 0, 0], ![1, 1, 0], ![2, 0, 1]] =\n      countAvoiders n [![0, 1, 0], ![1, 0, 1], ![1, 2, 0], ![2, 0, 1]]\n",
+    "state": "preparing",
+    "target_digest": "829e13e47d44ec4ec2f720267eaf4d46cf7a19f47d947e27f4dd1a3d1693e26c"
+  },
+  "target_id": "proposition"
+}
