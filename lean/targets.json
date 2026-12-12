@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-104904-7CE5-InversionSequenceAvoidersHaveEqualCountsInClass166",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $n$, is the number of inversion sequences $e=(e_0,\\ldots,e_n)$ avoiding every pattern in $\\{010,100,110,201\\}$ equal to the number avoiding every pattern in $\\{010,101,120,201\\}$?",
+          "title": "Callan and Mansour's Class 166 inversion sequence conjecture",
+          "value": "The comparison is one of the three cases left open in the original enumeration of Wilf equivalence classes for sets of four patterns of length three. An equality for all lengths decides whether the two specified avoidance families belong to the same class."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，在逆序序列 $e=(e_0,\\ldots,e_n)$ 中，避免 $\\{010,100,110,201\\}$ 中每个模式的序列数，是否等于避免 $\\{010,101,120,201\\}$ 中每个模式的序列数？",
+          "title": "Callan 与 Mansour 的逆序序列第一百六十六类猜想",
+          "value": "原论文统计三项模式四元集合的威尔夫等价类时，留下了三个比较，本题便是其中之一。对所有长度证明计数相等，即可确定这两个避让族属于同一威尔夫等价类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Callan",
+          "Toufik Mansour"
+        ],
+        "locator": "Section One, page two, the Class One Hundred Sixty-Six item of Conjecture One.",
+        "path": "README.md",
+        "prior_credit": "David Callan and Toufik Mansour proposed this comparison and checked it through final index thirteen. The Trureturing research dossier for Class One Hundred Fifty-Two reports a later solution by Asinowski and Polley, citing its literature screening.",
+        "revision": "ed998498ceefe507ec95baeaa3121e42a12df922",
+        "sha256": "d79b279e20bee3160db70b5d2721f3bbbf105b2f49ea94ad8ad402ebf9043eff"
+      },
+      "state": "preparing",
+      "target_digest": "829e13e47d44ec4ec2f720267eaf4d46cf7a19f47d947e27f4dd1a3d1693e26c"
+    }
+  }
 }
