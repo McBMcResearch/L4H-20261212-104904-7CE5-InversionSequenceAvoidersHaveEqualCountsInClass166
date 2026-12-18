@@ -1601,7 +1601,7 @@ private lemma avoidsB_iff_target (n : ℕ) (s : InvSeq n) :
       have h20' := (hcmp 2 0).1.mpr (by decide)
       exact hB.2 ⟨by omega, h12', by omega⟩
 
--- Shared helpers on InvSeq: init, snoc, max, and Finset order-embedding cardinality
+-- Shared helpers on InvSeq: front, snoc, max, and Finset order-embedding cardinality
 private def initSeq {n : ℕ} (s : InvSeq (n + 1)) : InvSeq n :=
   fun i => s i.castSucc
 
